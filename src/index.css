@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #F8FAFC;
+  --surface-bg: #FFFFFF;
+  --surface-subtle: color-mix(in srgb, var(--surface-bg) 93%, var(--text-primary) 7%);
+  --input-bg: color-mix(in srgb, var(--app-bg) 68%, var(--surface-bg) 32%);
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --btn-bg: #0F766E;
+  --btn-bg-hover: color-mix(in srgb, var(--btn-bg) 86%, #000000 14%);
+  --btn-text: #FFFFFF;
+  --accent-color: #0F766E;
+  --accent-soft: color-mix(in srgb, var(--accent-color) 11%, var(--surface-bg));
+  --accent-border: color-mix(in srgb, var(--accent-color) 32%, var(--border-color));
+  --border-color: #E2E8F0;
+  --border-subtle: color-mix(in srgb, var(--border-color) 65%, transparent);
+  --positive-color: #15803D;
+  --positive-soft: color-mix(in srgb, var(--positive-color) 11%, var(--surface-bg));
+  --positive-border: color-mix(in srgb, var(--positive-color) 32%, var(--border-color));
+  --negative-color: #DC2626;
+  --negative-soft: color-mix(in srgb, var(--negative-color) 11%, var(--surface-bg));
+  --negative-border: color-mix(in srgb, var(--negative-color) 35%, var(--border-color));
+  --font-app: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-numeric: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-app);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    font-family: var(--font-app);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.numeric-tabular {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic CSS-variable driven theme primitives */
+.theme-app {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.theme-surface {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Optional per-user card/panel background image with blur and contrast overlay */
+[data-surface-bg="true"] .theme-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+[data-surface-bg="true"] .theme-surface::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -2;
+  background-image: var(--surface-img);
+  background-size: var(--surface-img-size, cover);
+  background-repeat: var(--surface-img-repeat, no-repeat);
+  background-position: var(--surface-img-position, center center);
+  filter: blur(var(--surface-blur, 0px));
+  pointer-events: none;
+}
+
+[data-surface-bg="true"] .theme-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--surface-bg);
+  opacity: var(--surface-overlay-opacity, 0.88);
+  pointer-events: none;
+}
+
+.theme-surface-header {
+  background-color: color-mix(in srgb, var(--surface-bg) 92%, transparent);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-surface-subtle {
+  background-color: var(--surface-subtle);
+}
+
+.theme-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.theme-input::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 75%, transparent);
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 18%, transparent);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-accent {
+  color: var(--accent-color);
+}
+
+.theme-text-positive {
+  color: var(--positive-color);
+}
+
+.theme-text-negative {
+  color: var(--negative-color);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.theme-divider > :not([hidden]) ~ :not([hidden]) {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.theme-row-hover:hover {
+  background-color: var(--surface-subtle);
+}
+
+.theme-btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+}
+
+.theme-btn-secondary {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.theme-btn-secondary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--surface-bg) 86%, var(--text-primary) 14%);
+}
+
+.theme-btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.theme-btn-outline:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.theme-alert-negative {
+  background-color: var(--negative-soft);
+  border: 1px solid var(--negative-border);
+  color: var(--negative-color);
+}
+
+.theme-alert-positive {
+  background-color: var(--positive-soft);
+  border: 1px solid var(--positive-border);
+  color: var(--positive-color);
+}
+
+.theme-highlight-accent {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}

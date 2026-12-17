@@ -1,0 +1,6 @@
+{
+  "name": "HogarClaro",
+  "description": "Aplicación moderna para la gestión de gastos del hogar con calculadora interactiva, historial de cortes, dashboard analítico y administración de usuarios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
