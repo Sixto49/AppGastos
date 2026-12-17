@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: hogarclaro-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: cambiar_root_password_seguro
+      MARIADB_DATABASE: hogarclaro
+      MARIADB_USER: hogarclaro
+      MARIADB_PASSWORD: cambiar_db_password_seguro
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: hogarclaro-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: hogarclaro
+      DB_PASSWORD: cambiar_db_password_seguro
+      DB_NAME: hogarclaro
+
+  frontend:
+    build: .
+    container_name: hogarclaro-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8088:80"
+
+volumes:
+  mariadb_data:

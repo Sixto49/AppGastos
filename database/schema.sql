@@ -1,0 +1,65 @@
+CREATE DATABASE IF NOT EXISTS hogarclaro
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE hogarclaro;
+
+CREATE TABLE IF NOT EXISTS app_config (
+  id VARCHAR(16) PRIMARY KEY,
+  app_name VARCHAR(80) NOT NULL DEFAULT 'HogarClaro',
+  logo_type VARCHAR(32) NOT NULL DEFAULT 'default',
+  logo_value MEDIUMTEXT NOT NULL,
+  currency_symbol VARCHAR(8) NOT NULL DEFAULT '$',
+  currency_code VARCHAR(6) NOT NULL DEFAULT 'MXN',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS users (
+  id VARCHAR(64) PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  display_name VARCHAR(80) NOT NULL,
+  role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+  password_hash VARCHAR(255) NOT NULL,
+  password_salt VARCHAR(255) NOT NULL,
+  theme_preferences JSON NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS budget_records (
+  id VARCHAR(64) PRIMARY KEY,
+  period_name VARCHAR(120) NOT NULL,
+  record_date DATETIME NOT NULL,
+  total_income DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  total_expense DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  remaining DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  half_remaining DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  created_by VARCHAR(80) NOT NULL DEFAULT 'admin',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS budget_incomes (
+  id VARCHAR(64) PRIMARY KEY,
+  budget_id VARCHAR(64) NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  amount DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  CONSTRAINT fk_incomes_budget
+    FOREIGN KEY (budget_id) REFERENCES budget_records(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS budget_expenses (
+  id VARCHAR(64) PRIMARY KEY,
+  budget_id VARCHAR(64) NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  amount DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+  paid TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_expenses_budget
+    FOREIGN KEY (budget_id) REFERENCES budget_records(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+INSERT IGNORE INTO app_config (id, app_name, logo_type, logo_value, currency_symbol, currency_code)
+VALUES ('main', 'HogarClaro', 'default', '', '$', 'MXN');
